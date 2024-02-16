@@ -218,11 +218,11 @@ Chat GPT 한테 물어봤는데 안티바이러스를 꺼보라고 했다
 ## Error : Module not found: Error: Can’t resolve ‘@mui/…‘
 <img width="1048" alt="스크린샷 2024-02-16 202946" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/ff4be14b-e631-40b4-84e0-c6b1722b1c84">
 
-`import * as React from 'react';`
-`import Box from '@mui/material/Box';`
-`import Button from '@mui/Button';`
-`import Typography from '@mui/Typography';`
-`import Modal from '@mui/material/Modal';`
+import * as React from 'react';
+import Box from '@mui/material/Box';
+import Button from '@mui/Button';
+import Typography from '@mui/Typography';
+import Modal from '@mui/material/Modal';
 
 ### Sol 1
 
