@@ -141,13 +141,124 @@
 근데 가끔은 코딩보다도 에러 픽스가 재밌음 ㅎ.ㅎ
 
 
+***
 
 
 
+# MUI 설치 안되는 오류
+[npm : @mui/material](https://www.npmjs.com/package/@mui/material)
+[Installation - Material UI](https://mui.com/material-ui/getting-started/installation/)
 
+`npm install @mui/material @emotion/react @emotion/styled`
 
+`"peerDependencies": {`
+  `"react": "^17.0.0 || ^18.0.0",`
+  `"react-dom": "^17.0.0 || ^18.0.0"`
+`},`
 
+## Error : MUI 설치 : npm ERR! code EPERM npm ERR! syscall mkdir
+<img width="410" alt="스크린샷 2024-02-16 053421" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/534239e3-649d-4861-8a23-ca557cf90503">
 
+일단 시작하자마자 에러가 났다 ^ㅁ^ MUI 설치가 안된다는데
+
+### Sol 1
+구글링해서 스택 오버플로우 찾아보니 React v 18이 최근에 업뎃 된 거고 아직 라이브러리들이 다 안 들어있어서 그럴 수 있다고 한다..! 
+[StackOverflow - NPM error while running npm install @mui/material @emotion/react @emotion/styled](https://stackoverflow.com/questions/71718494/npm-error-while-running-npm-install-mui-material-emotion-react-emotion-styled)
+
+`npm install @mui/material @emotion/react @emotion/styled --force`
+
+## Error : MUI 설치 : npm WARN using --force Recommended protections disabled.
+npm ERR! code EPERM
+
+<img width="502" alt="스크린샷 2024-02-16 054152" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/d53d04f9-559c-4b12-b001-5127f5aeb83e">
+
+? 왜 또 새로운 오류가 ㅠㅠㅠㅠㅠㅠㅠㅠ 나는 거죠 
+
+에러 난 내용을 보면 리액트랑 버젼 호환 때문에 그런 건 절대 아닌 거 같고 내 노트북에 v3 lite (안티바이러스)가 깔려 있어서 그런 건가 싶음
+
+**react 버전 호환 문제일 경우 에러 메시지 **
+
+<img width="708" alt="스크린샷 2024-02-16 085701" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/8cb6ea14-842c-453a-90cb-4d2412e2ef35">
+
+### Sol 1
+
+[velog - material-ui 설치, 설치 오류 ](https://velog.io/@alwn/material-ui-%EC%84%A4%EC%B9%98-%EC%84%A4%EC%B9%98-%EC%98%A4%EB%A5%98)
+
+그래도 내가 몰라서 그러는 걸 수도 있으니까 진짜 react 버전 문제라고 가정하고 
+
+`npm install @material-ui/core --legacy-peer-deps`
+
+를 터미널에 입력해봤는데 
+
+<img width="590" alt="스크린샷 2024-02-16 085415" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/d1392d26-2a8c-421c-8f7a-c4bb18441a0f">
+
+여전히 같은 결과 ㅜㅜ 역시 react 버전 문제는 아닌가보다
+
+### Sol 2
+Chat GPT 한테 물어봤는데 안티바이러스를 꺼보라고 했다 
+
+<img width="718" alt="스크린샷 2024-02-16 182035" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/21c2cf5a-fec6-43ee-8aa8-2c441565a45a">
+
+전혀 도움이 안되네 ^ㅁ^ 
+
+<img width="556" alt="스크린샷 2024-02-16 182905" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/f8d0d26a-b4a9-4cba-a750-742e6832197e">
+
+### Sol 3 
+
+그러다가 예전에 npm start 가 폴더 경로가 잘못 되어서 실행이 안됐던 걸 기억하고 폴더 경로를 client 로 변경해서 한 번 설치 해보기로 했다
+
+`cd client` 
+
+`npm install @mui/material @emotion/react @emotion/styled`
+
+<img width="456" alt="스크린샷 2024-02-16 185511" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/807d46f5-6297-4e7a-9ab0-40d538850e15">
+
+????? 아니 이게 되네…… ㅋ.ㅋ.ㅋ.ㅋ.ㅋ.ㅋ.ㅋ..ㅋ.ㅋㅋ.ㅋ.ㅋㅋ 이번 에러는 … 2시간 걸렸다…. 너무 단순한 문제였는데 이렇게 돌고 돌아서 해결한 게 ㅜㅜㅜ
+
+## Error : Module not found: Error: Can’t resolve ‘@mui/…‘
+<img width="1048" alt="스크린샷 2024-02-16 202946" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/ff4be14b-e631-40b4-84e0-c6b1722b1c84">
+
+`import * as React from 'react';`
+`import Box from '@mui/material/Box';`
+`import Button from '@mui/Button';`
+`import Typography from '@mui/Typography';`
+`import Modal from '@mui/material/Modal';`
+
+### Sol 1
+
+[Stack Overflow - Module not found: Can't resolve '@mui/material/utils' : (v5, which included a name change.)](https://stackoverflow.com/questions/69429172/module-not-found-cant-resolve-mui-material-utils-v5-which-included-a-na)
+
+[Module not found: Can't resolve '@mui/material' [Solved]](https://bobbyhadz.com/blog/react-module-not-found-cant-resolve-mui-material)
+
+[tistory - Module not found: Can't resolve @mui/material 해결!](https://playtowin.tistory.com/1)
+
+전혀 해결되지 않는다 ㅜㅜ
+
+### Sol 2
+
+동아리 언니한테 도움을 요청했는데 MUI 써본 적이 없지만 @mui/box 나 @mui/button 이런 것도 있는지 확인해보라고 했다
+
+<img width="632" alt="스크린샷 2024-02-16 204225" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/cf11ca48-0f5a-4f14-a550-dd3f01bab58e">
+
+근데 그런 건 없다고… 뜨네
+
+### Sol 3
+
+생각해보니까 Box 가 @mui/material 하위인 것 같은데? 
+
+`import * as React from 'react';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Modal from '@mui/material/Modal';`
+
+코드를 변경하고 Line 20:18에 style 을 삭제했다 
+
+<img width="1275" alt="스크린샷 2024-02-16 204712" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/0004f108-be09-4ce2-a045-f0773da52dbe">
+
+에러 없음! 
+
+하 ㅜㅜ 멍청하면 몸이 고생한다더니… 진짜네
 
 
 
