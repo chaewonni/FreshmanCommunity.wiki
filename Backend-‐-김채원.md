@@ -189,7 +189,7 @@ public class MemberInfoDto {
     }
  ```
 
-그리고 게시글 조회의 응답 dto인 ArticleReadDto의 createArticleReadDto인 생성 메서드에 위에서 만들어둔 memberInfo를 이용하여 'null'을 안전하게 처리하는 로직을 구현하였다. 이를 통해 회원 정보가 'null'인 경우에도 시스템이 정상적으로 작동하게 해주었다.
+그리고 게시글 조회의 응답 dto인 ArticleReadDto의 createArticleReadDto 생성 메서드에 위에서 만들어둔 memberInfo를 이용하여 'null'을 안전하게 처리하는 로직을 구현하였다. 이를 통해 회원 정보가 'null'인 경우에도 시스템이 정상적으로 작동하게 해주었다.
 
  
 
