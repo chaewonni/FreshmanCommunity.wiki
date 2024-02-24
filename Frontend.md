@@ -260,7 +260,60 @@ import Modal from '@mui/material/Modal';`
 
 하 ㅜㅜ 멍청하면 몸이 고생한다더니… 진짜네
 
+---
+
+# 로그인 구현 error
+<img width="797" alt="스크린샷 2024-02-22 204718" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/fc87368d-c4d2-42a7-a9be-9b0da138f347">
+
+살려줘
+
+## export 'Login' (imported as 'Login') was not found in './components/login/Login' (possible exports: default)
+
+- Login.jsx
+<img width="546" alt="스크린샷 2024-02-22 204803" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/6b9efee0-51b3-4438-bd97-6c4887d38cc7">
 
 
+- App.jsx
+
+<img width="606" alt="스크린샷 2024-02-22 204838" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/0e708161-4be2-495a-842b-1bf5bcda9278">
+
+### Sol 1 
+
+App.jsx에서 Login 을 import 해 올 때 파일 주소를 수정했다 
+
+<img width="516" alt="스크린샷 2024-02-22 204904" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/1669e6af-46a1-429e-9351-7076d565c50c">
 
 
+<img width="1268" alt="스크린샷 2024-02-22 204919" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/b6c1a40f-e126-4f0e-861e-801bcc6ae755">
+어라... 아닌가
+
+
+새로고침 해보기
+<img width="1280" alt="스크린샷 2024-02-22 204949" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/7584c80e-c1cd-4167-85c9-654801e7aabf">
+화면이 전부 날라가다... 
+
+
+### Sol 2
+이젠 에러 나면 맨날 하는 거 ㅎ.ㅎ 
+`node_modules` 삭제 `package-lock.json` 삭제 `npm i`
+
+그대로 ㅜㅜ
+
+### Sol 3
+노트북 다시시작하고 깃허브에서 다시 클론해오기
+
+그대로...ㅜㅜ
+
+### Sol 4 [해결!!!]
+
+<img width="1009" alt="스크린샷 2024-02-22 203504" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/b1139d1e-2b67-4643-8a68-ece61c75bc98">
+
+![stackoverflow - useNavigate() may be used only in the context of a <Router> component](https://stackoverflow.com/questions/70491774/usenavigate-may-be-used-only-in-the-context-of-a-router-component)
+
+오류가 난 index.js 를 확인해보니 <Login/> 이 렌더링 되고 있었다 ㅜㅜ 
+
+
+<img width="785" alt="스크린샷 2024-02-22 204638" src="https://github.com/chaewonni/FreshmanCommunity/assets/125551867/61e7aeaf-63ca-4ce7-bb97-e0674a97f03e">
+
+
+이게 되다.... 
